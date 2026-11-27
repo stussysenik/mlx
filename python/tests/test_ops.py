@@ -953,6 +953,12 @@ class TestOps(mlx_tests.MLXTestCase):
             b = getattr(np, op)(data)
             self.assertEqual(a.item(), b)
 
+        scalar = mx.array(1.5)
+        for op in ["argmin", "argmax"]:
+            a = getattr(mx, op)(scalar, keepdims=True)
+            self.assertEqual(a.shape, ())
+            self.assertEqual(a.item(), 0)
+
     def test_broadcast(self):
         a_npy = np.reshape(np.arange(200), (10, 20))
         a_mlx = mx.array(a_npy)
